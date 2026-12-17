@@ -36,6 +36,12 @@ try {
   console.log('after start, hud visible?', document.getElementById('hud').classList.contains('visible'), 'title hidden?', document.getElementById('title-screen').classList.contains('hidden'));
   console.log('prompt', document.getElementById('prompt').classList.contains('show'), document.getElementById('prompt-label').textContent);
   console.log('player disabled', document.getElementById('player-widget').classList.contains('disabled'));
+  window.dispatchEvent(new window.KeyboardEvent('keydown', { code: 'KeyE', key: 'e', bubbles: true }));
+  await new Promise(r => setTimeout(r, 100));
+  const toast = document.getElementById('toast').textContent;
+  if (toast !== 'Тихо. На этот раз.') throw new Error(`Keyboard E did not interact; toast was: ${toast}`);
+  window.dispatchEvent(new window.KeyboardEvent('keyup', { code: 'KeyE', key: 'e', bubbles: true }));
+  console.log('keyboard E interaction ok:', toast);
   console.log('integration ok');
 } catch (e) {
   console.error('INTEGRATION ERROR', e);
