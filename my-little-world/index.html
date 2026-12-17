@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#b7d5bd" />
+    <meta name="description" content="My Little World — уютная мультяшная деревушка в интерактивной 3D-сцене." />
+    <title>My Little World — деревенская площадь</title>
+  </head>
+  <body>
+    <main id="game" aria-label="Интерактивная 3D-сцена My Little World">
+      <canvas id="world" aria-label="Мультяшная деревенская площадь. Перетаскивайте для осмотра." tabindex="0"></canvas>
+      <section class="welcome" aria-label="Название игры">
+        <span class="eyebrow"><span class="sun-dot"></span> УЮТНЫЙ УГОЛОК ВСЕЛЕННОЙ</span>
+        <h1>My Little <em>World</em></h1>
+        <p>Маленькая площадь, большой простор для жизни.</p>
+      </section>
+      <div class="scene-label"><span class="location-icon">⌂</span><span><strong>Зелёная площадь</strong><small>Солнечное утро · День 1</small></span></div>
+      <button id="reset-camera" class="reset-button" type="button" aria-label="Вернуть исходный ракурс"><span aria-hidden="true">↗</span> Исходный вид</button>
+      <div class="controls-hint" aria-label="Управление камерой"><span class="mouse-icon" aria-hidden="true">↔</span> Потяните, чтобы осмотреть <i>·</i> колесо мыши — приблизить</div>
+      <div id="loading" class="loading" role="status">Строим маленький мир…</div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

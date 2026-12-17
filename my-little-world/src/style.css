@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light;
+  font-family: 'DM Sans', ui-rounded, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #29463b;
+  --cream: #fff9e9;
+}
+* { box-sizing: border-box; }
+html, body, #game { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: #b7d4c4; }
+#game { position: relative; isolation: isolate; }
+#game::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, rgba(30, 55, 46, .32) 0%, transparent 30%, transparent 68%, rgba(30, 55, 46, .2) 100%);
+}
+#world { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+.welcome { position: absolute; z-index: 2; left: clamp(22px, 5.4vw, 84px); top: clamp(28px, 6.6vh, 68px); color: var(--cream); pointer-events: none; text-shadow: 0 2px 22px rgba(22, 48, 38, .26); }
+.eyebrow { display: flex; align-items: center; gap: 9px; font-size: 10px; font-weight: 700; letter-spacing: .19em; opacity: .96; }
+.sun-dot { width: 8px; height: 8px; border-radius: 50%; background: #f4d27c; box-shadow: 0 0 11px #f4d27c; }
+h1 { margin: 13px 0 6px; font: 600 clamp(37px, 5.5vw, 69px)/.98 'Fraunces', Georgia, serif; letter-spacing: -.055em; }
+h1 em { color: #f7dc9b; font-weight: 600; }
+.welcome p { margin: 12px 0 0; font-size: clamp(12px, 1.25vw, 15px); letter-spacing: .015em; opacity: .92; }
+.scene-label { position: absolute; z-index: 2; left: clamp(22px, 5.4vw, 84px); bottom: 36px; display: flex; align-items: center; gap: 12px; color: white; text-shadow: 0 1px 8px rgba(22, 48, 38, .35); pointer-events: none; }
+.location-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(255,255,255,.6); border-radius: 14px; background: rgba(255,250,232,.18); backdrop-filter: blur(8px); font-size: 23px; }
+.scene-label strong, .scene-label small { display: block; }
+.scene-label strong { font-size: 13px; font-weight: 600; }
+.scene-label small { margin-top: 3px; font-size: 11px; opacity: .85; }
+.reset-button { position: absolute; z-index: 2; right: clamp(20px, 4.6vw, 68px); top: 36px; display: flex; align-items: center; gap: 8px; padding: 11px 16px; color: #365346; border: 1px solid rgba(255,255,255,.72); border-radius: 999px; background: rgba(255,250,232,.78); box-shadow: 0 5px 20px rgba(49, 61, 43, .12); backdrop-filter: blur(12px); font: 600 12px 'DM Sans', sans-serif; cursor: pointer; transition: transform .18s, background .18s, box-shadow .18s; }
+.reset-button span { font-size: 16px; line-height: 10px; }
+.reset-button:hover { transform: translateY(-2px); background: #fffbed; box-shadow: 0 8px 24px rgba(49, 61, 43, .18); }
+.reset-button:focus-visible { outline: 3px solid #e7b957; outline-offset: 3px; }
+.controls-hint { position: absolute; z-index: 2; left: 50%; bottom: 39px; transform: translateX(-50%); padding: 10px 15px; border: 1px solid rgba(255,255,255,.36); border-radius: 999px; background: rgba(48, 69, 57, .28); color: white; box-shadow: 0 4px 20px rgba(34, 48, 37, .1); backdrop-filter: blur(9px); font-size: 11px; white-space: nowrap; pointer-events: none; }
+.controls-hint i { margin: 0 5px; font-style: normal; opacity: .7; }
+.mouse-icon { margin-right: 6px; font-size: 15px; vertical-align: -1px; }
+.loading { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; background: #b7d4c4; color: #365346; font-size: 14px; transition: opacity .45s; }
+.loading.is-hidden { opacity: 0; pointer-events: none; }
+@media (max-width: 650px) {
+  .welcome { top: 27px; }
+  .eyebrow { font-size: 8px; }
+  h1 { margin-top: 11px; font-size: clamp(36px, 10vw, 52px); }
+  .welcome p { max-width: 250px; font-size: 12px; }
+  .reset-button { top: auto; right: 20px; bottom: 94px; padding: 10px 13px; }
+  .scene-label { bottom: 26px; }
+  .controls-hint { bottom: 28px; left: auto; right: 20px; transform: none; max-width: calc(100% - 175px); padding: 9px 11px; font-size: 10px; white-space: normal; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
