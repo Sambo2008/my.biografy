@@ -1,0 +1,50 @@
+import { createCanvas } from '@napi-rs/canvas';
+globalThis.createCanvas = createCanvas;
+const { GameState } = await import('../game/js/game/state.js');
+const { Game } = await import('../game/js/game/game.js');
+
+const canvas = createCanvas(960,540);
+const ctx = canvas.getContext('2d');
+const state = new GameState();
+const audio = { setWorld(){}, setTime(){}, switchWorld(){}, night(){}, thud(){}, door(){}, fuse(){}, click(){} };
+const game = new Game(canvas, state, { move:0, interact:false, interactPressed:false, playerPressed:false, lampPressed:false, phonePressed:false, notebookPressed:false, pausePressed:false }, audio);
+game.start();
+console.log('start location', game.scene.location, game.scene.world, 'x', game.scene.player.x);
+game.update(0.016);
+game.draw();
+console.log('prompt', game.scene.getPrompt());
+game.switchWorld();
+console.log('transition', game.transition && game.transition.type);
+game.update(0.45);
+console.log('mid world', game.scene.world, 'flag', state.getFlag('stillApartment'));
+game.update(0.6);
+console.log('after transition', game.transition, 'lock', game.switchLock);
+
+game.goTo('hallway');
+game.update(0.4);
+console.log('hallway', game.scene.location, game.scene.world);
+game.update(0.5);
+console.log('after goTo', game.transition);
+
+game.goTo('apartment');
+game.update(0.4);
+game.startNightSequence();
+game.update(0.8);
+console.log('night', game.scene.timeOfDay, game.scene.props.clock, game.scene.props.radioOn);
+game.update(0.8);
+console.log('after night', game.transition, state.getFlag('night'));
+
+game.switchWorld();
+game.update(0.45);
+console.log('still hallway?', game.scene.location, game.scene.world);
+game.scene.player.x = game.scene.entities.mute.x + 30;
+game.scene.player.lamp = false;
+game.update(0.05);
+console.log('mute contact transition', game.transition && game.transition.type);
+game.update(0.5);
+console.log('after eject', game.scene.location, game.scene.world, game.transition);
+game.endSequence();
+game.update(0.7);
+console.log('ended', game.ended, game.transition);
+game.update(0.7);
+console.log('end transition', game.transition);

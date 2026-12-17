@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090b">
+  <title>«Сквозняк» — глава первая</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game">
+    <div id="stage-wrap">
+      <canvas id="stage" width="960" height="540" aria-label="Игра «Сквозняк»: квартира Макса, утром"></canvas>
+    </div>
+
+    <div id="hud" class="hud">
+      <div class="hud-left">
+        <div class="chapter">
+          <span class="chapter-kicker">Глава первая</span>
+          <span class="chapter-title">Рутина и трещины</span>
+        </div>
+        <div class="hud-hint">E — взаимодействие · Q — плеер · N — блокнот</div>
+      </div>
+      <div class="hud-right">
+        <button id="btn-notebook" class="hud-btn" type="button" title="Блокнот (N)" aria-label="Блокнот">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11l3 3v15H6z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg>
+        </button>
+        <button id="btn-phone" class="hud-btn" type="button" title="Телефон" aria-label="Телефон">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 5h4"/></svg>
+        </button>
+        <button id="btn-sound" class="hud-btn" type="button" title="Звук" aria-label="Звук">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg>
+        </button>
+        <button id="btn-pause" class="hud-btn" type="button" title="Пауза (Esc)" aria-label="Пауза">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg>
+        </button>
+      </div>
+      <div id="prompt" class="prompt" aria-live="polite">
+        <span id="prompt-key" class="keycap">E</span>
+        <span id="prompt-label">Посмотреть</span>
+        <span id="prompt-progress-wrap" class="prompt-progress"><i id="prompt-progress"></i></span>
+      </div>
+      <button id="player-widget" class="player-widget disabled" type="button" title="Плеер (Q)" aria-label="Плеер">
+        <svg class="cassette" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="29" height="17" rx="3"/>
+          <rect x="5" y="5" width="12" height="10" rx="1.5"/>
+          <rect x="15" y="5" width="12" height="10" rx="1.5"/>
+          <circle cx="11" cy="10" r="1.6"/><circle cx="21" cy="10" r="1.6"/>
+        </svg>
+        <span class="player-label">ПЛЕНКА</span>
+        <span class="player-play" aria-hidden="true"></span>
+      </button>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <div id="overlays">
+      <section id="title-screen" class="screen title-screen">
+        <div class="title-inner">
+          <p class="title-kicker">Повествовательное приключение</p>
+          <h1>СКВОЗНЯК</h1>
+          <p class="title-sub">Глава первая · Рутина и трещины</p>
+          <div class="title-rule"></div>
+          <button id="btn-start" class="btn primary" type="button">Начать</button>
+          <p class="title-controls">A / D или ← → — ходить · E — взаимодействие<br>Q — плеер · N — блокнот · Esc — пауза</p>
+          <p class="title-note">Протип первой главы</p>
+        </div>
+      </section>
+
+      <section id="dialogue-screen" class="screen panel-screen hidden">
+        <div class="dialogue-card" role="dialog" aria-modal="true" aria-labelledby="speaker-name">
+          <div class="portrait-wrap"><canvas id="portrait" width="168" height="168"></canvas></div>
+          <div class="dialogue-body">
+            <div class="speaker-row">
+              <span id="speaker-name">—</span>
+              <span id="speaker-sub"></span>
+            </div>
+            <p id="dialogue-text" class="dialogue-text"></p>
+            <div id="dialogue-choices" class="choices"></div>
+            <p id="dialogue-hint" class="dialogue-hint">Нажмите, чтобы продолжить</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phone-screen" class="screen panel-screen hidden">
+        <div class="phone-card" role="dialog" aria-modal="true" aria-label="Телефон">
+          <div class="phone-head">
+            <canvas id="phone-avatar" width="48" height="48"></canvas>
+            <div>
+              <h2 id="phone-name">—</h2>
+              <p id="phone-status">—</p>
+            </div>
+            <div class="phone-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div id="phone-messages" class="messages"></div>
+          <div id="phone-choices" class="choices"></div>
+          <button id="phone-close" class="btn ghost phone-close" type="button">Закрыть</button>
+        </div>
+      </section>
+
+      <section id="notebook-screen" class="screen panel-screen hidden">
+        <div class="notebook-card" role="dialog" aria-modal="true" aria-label="Блокнот">
+          <div class="notebook-head">
+            <div>
+              <p class="kicker">Записная книжка</p>
+              <h2>То, что успел запомнить</h2>
+            </div>
+            <button id="notebook-close" class="btn ghost" type="button">Закрыть</button>
+          </div>
+          <div class="notebook-grid">
+            <section>
+              <h3>Заметки</h3>
+              <div id="notes-list"></div>
+            </section>
+            <section>
+              <h3>Вещи</h3>
+              <div id="items-list" class="items-list"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="camera-screen" class="screen camera-screen hidden">
+        <div class="camera-top"><span>КАМЕРА</span><span>03:14</span></div>
+        <button id="camera-close" class="btn ghost camera-close" type="button">Закрыть</button>
+        <div class="viewfinder" aria-hidden="true"></div>
+        <p class="camera-hint">Нажмите на светящуюся точку, чтобы снять<br>L — фонарь</p>
+      </section>
+
+      <section id="photo-screen" class="screen panel-screen hidden">
+        <div class="photo-card" role="dialog" aria-modal="true">
+          <img id="photo-img" alt="Снимок из параллельного измерения">
+          <h2 id="photo-title">Снимок</h2>
+          <p id="photo-body"></p>
+          <button id="photo-close" class="btn primary" type="button">Понятно</button>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen panel-screen hidden">
+        <div class="pause-card" role="dialog" aria-modal="true" aria-label="Пауза">
+          <p class="kicker">Пауза</p>
+          <h2>Мир стоит.</h2>
+          <p class="muted">Дождь не прекращается. Часы тоже.</p>
+          <div class="pause-actions">
+            <button id="pause-resume" class="btn primary" type="button">Продолжить</button>
+            <button id="pause-notebook" class="btn ghost" type="button">Блокнот</button>
+            <button id="pause-sound" class="btn ghost" type="button">Звук: включён</button>
+          </div>
+          <div class="controls-list">
+            <span><b>A / D</b> ходить</span>
+            <span><b>E</b> взаимодействие</span>
+            <span><b>Q</b> плеер</span>
+            <span><b>N</b> блокнот</span>
+            <span><b>L</b> фонарь</span>
+            <span><b>Esc</b> пауза</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="end-screen" class="screen end-screen hidden">
+        <div class="end-card" role="dialog" aria-modal="true">
+          <p class="kicker">Глава первая</p>
+          <h2>Рутина и трещины</h2>
+          <p class="end-line">Свет вернулся. За дверью что-то включилось.</p>
+          <p class="muted">Ты установил чужой предохранник. Город снова слышен. Но не весь.</p>
+          <button id="btn-restart" class="btn primary" type="button">Играть заново</button>
+          <p class="title-note">Протип первой главы</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
