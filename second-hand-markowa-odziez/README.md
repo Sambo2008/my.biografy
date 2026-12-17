@@ -1,24 +1,43 @@
-# Second Hand.Markowa odzież. — landing page (PL)
+# Second Hand.Markowa odzież. — сайт-визитка (PL)
 
-Статический одностраничный сайт на польском языке для магазина **Second Hand.Markowa odzież.** (`ul. Karmelicka 18, 31-128 Kraków`).
+Статический лендинг на польском языке для магазина **Second Hand.Markowa odzież.** (`ul. Karmelicka 18/u8, 31-128 Kraków`).
 
-## Структура
+## Файлы
 
-- `index.html` — разметка страницы, SEO-метатеги, JSON-LD `ClothingStore`, встроенная карта Google Maps и точные ссылки на карточку магазина.
-- `styles.css` — адаптивные стили (мобильные, планшеты, десктоп), поддержка `prefers-reduced-motion`.
-- `script.js` — живой статус «Otwarte / Zamknięte» по времени Кракова (`Europe/Warsaw`), подсветка текущего дня недели, мобильное меню, кнопка копирования адреса и плавное появление секций.
-- `images/` — 4 иллюстративных изображения (`Zdjęcie poglądowe`) в едином стиле (`928×1152`, формат ~4:5):
-  - `hero-butik.jpg` — главный экран
-  - `selekcja-tkanin.jpg` — карточка «Odzież markowa»
-  - `stylizacja-atelier.jpg` — карточка «Ubrania Vintage»
-  - `vintage-dodatki.jpg` — карточка «Skórzane paski i biżuteria»
+- `index.html` — разметка всех секций (`#start`, `#o-sklepie`, `#asortyment`, `#zdjecia`, `#opinie`, `#kontakt`, `#pytania`), JSON-LD `ClothingStore`, лайтбокс галереи.
+- `styles.css` — адаптивные стили (мобильные, планшеты, десктоп) с поддержкой `prefers-reduced-motion`.
+- `script.js` — статус «Otwarte / Zamknięte» по времени `Europe/Warsaw`, подсветка текущего дня, мобильное меню, копирование адреса, лайтбокс, форма отзывов (`localStorage`) и плавное появление блоков.
 
-## Как заменить фотографии на реальные из Google Maps
+## Основные данные на сайте
 
-Google Maps отдаёт автозапросам ограниченный вид без раздела `Zdjęcia`, поэтому вместо подмены чужими магазинами на странице использованы иллюстративные кадры с честной подписью `Zdjęcie poglądowe` и прямой ссылкой на реальную галерею в Google Maps.
+- **График работы** (задан вручную владельцем):
+  - Poniedziałek–Piątek: `11:00–17:30`
+  - Sobota: `10:30–15:30`
+  - Niedziela: `Zamknięte`
+- **Адрес:** `ul. Karmelicka 18/u8, 31-128 Kraków`
+- **Телефон:** `+48 577 536 228`
+- **Instagram:** [@sekond_hand_taniaodziez_krakow](https://www.instagram.com/sekond_hand_taniaodziez_krakow/)
 
-Чтобы поставить настоящие фото магазина:
+## Фотографии
 
-1. Откройте [карточку магазина в Google Maps](https://www.google.com/maps/place/Second+Hand.Markowa+odzie%C5%BC./@50.0645794,19.9312433,17z/data=!4m6!3m5!1s0x47165bff18a5e777:0xb21ae180b33ca251!8m2!3d50.0645794!4d19.9312433!16s%2Fg%2F11yhbscw7x?hl=pl) и сохраните нужные фотографии.
-2. Перезапишите файлы в папке `images/` с теми же именами (`hero-butik.jpg`, `selekcja-tkanin.jpg`, `stylizacja-atelier.jpg`, `vintage-dodatki.jpg`; лучше вертикальные ~4:5).
-3. В `index.html` обновите атрибуты `alt` и уберите подписи `Zdjęcie poglądowe` (а также при желании скорректируйте текст в секции `#zdjecia` и в нижней строке подвала).
+Все сгенерированные ИИ изображения удалены. Вместо них на странице размещены:
+
+- **10 реальных фотографий**, загруженных владельцем в профиль Google Maps (первые 3 также показаны в триптихе первого экрана; все 10 открываются в лайтбоксе).
+- **1 фото фасада** дома `ul. Karmelicka 18` из Google Street View (июнь 2025) в блоке контактов.
+- Ссылка на полную галерею из **31 фото** в Google Maps.
+
+> **Важно:** изображения подгружаются напрямую с серверов Google (`lh3.googleusercontent.com/grass-cs/...` и `streetviewpixels-pa.googleapis.com`). Если Google со временем обновит или закроет эти ссылки, скачайте нужные `.jpg` из профиля Google Maps в папку `images/` рядом с `index.html` и замените атрибуты `src` (например, `./images/photo-1.jpg`). При ошибке загрузки плитки аккуратно показывают заглушку.
+
+## Отзывы на сайте
+
+В секции `#opinie` отображаются 3 цитаты из Google Maps и интерактивная форма **«Podziel się swoją opinią»** (оценка 1–5 звёзд, имя, текст, валидация, счётчик символов).
+
+Поскольку сайт полностью статический (без сервера и базы данных), добавленные отзывы сохраняются локально в `localStorage` браузера посетителя (`shmo_krakow_reviews_v1`), помечаются как `Dodano na stronie (lokalnie)` и не изменяют официальный рейтинг Google (`4,6 / 5 · 10 opinii`). После отправки появляется ссылка для копирования текста и публикации этого же отзыва в Google Maps. Чтобы отзывы видели все посетители сайта, потребуется подключить бэкенд или внешний сервис (например, Supabase, Firebase или форму-обработчик).
+
+## Локальный запуск
+
+```bash
+python3 -m http.server 4173 --directory second-hand-markowa-odziez
+```
+
+Затем откройте `http://localhost:4173`.
