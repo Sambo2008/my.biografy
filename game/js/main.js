@@ -83,11 +83,14 @@ function startGame() {
 
 titleScreen.addEventListener('click', startGame);
 window.addEventListener('keydown', (e) => {
+  input.onKeyDown(e);
   if (!started && (e.code === 'Enter' || e.code === 'Space')) {
     e.preventDefault();
     startGame();
   }
 });
+window.addEventListener('keyup', (e) => input.onKeyUp(e));
+window.addEventListener('blur', () => input.clear());
 
 function toggleLamp() {
   if (!game.scene) return;
